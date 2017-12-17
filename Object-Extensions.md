@@ -112,8 +112,12 @@ public void TestFromJsonPath1() {
     Assert.True(p1.IsEqual(p2));
 }
 ```
+
+## T FromSql<T>(string jsonPath, string sqlForJsonFile, DbContext context)
+This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
+
+```JSON
 {
-  "minProjectManagementScore": 3,
   "persons": [
     {
       "ID": 1,
@@ -147,30 +151,9 @@ public void TestFromJsonPath1() {
         }
       ]
     }
-  ],
-  "returns": [
-    {
-      "ID": 1,
-      "FirstName": "Bob",
-      "LastName": "Jones",
-      "DateOfBirth": "1980-01-23T00:00:00",
-      "Skills": [
-        {
-          "Category": "Application Development",
-          "Score": 3
-        },
-        {
-          "Category": "Project Management",
-          "Score": 3
-        }
-      ]
-    }
   ]
 }
 ```
-
-## T FromSql<T>(string jsonPath, string sqlForJsonFile, DbContext context)
-This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
 
 ```SQL
 -- PersonRepo\GetPersons\01.sql
