@@ -172,10 +172,6 @@ public void TestFromJsonPath1() {
 ## T FromSql<T>(string jsonPath, string sqlForJsonFile, DbContext context)
 This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
 
-```JSON
-
-```
-
 ```SQL
 -- PersonRepo\GetPersons\01.sql
 declare @Person table (
