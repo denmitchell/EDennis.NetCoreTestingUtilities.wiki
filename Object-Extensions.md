@@ -116,8 +116,20 @@ public void TestFromJsonPath1() {
 ## T FromSql<T>(string jsonPath, string sqlForJsonFile, DbContext context)
 This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
 
+```C#
+[Test]
+public void TestFromSql1() {
+    using (var context = new JsonResultContext()) {
+        var expectedJson = new List<Person>().FromJsonPath(@"01.json\persons");
+        var actualJson = new List<Person>().FromSql(@"01.sql", context);
+        Assert.True(expectedJson.IsEqual(actualJson));
+    } 
+}
+```
+
 ```JSON
 {
+  "_comment": "01.json"
   "persons": [
     {
       "ID": 1,
@@ -156,7 +168,7 @@ This method creates a new object of type **T** by deserializing a JSON object or
 ```
 
 ```SQL
--- PersonRepo\GetPersons\01.sql
+-- 01.sql
 declare @Person table (
 	ID int,
 	FirstName varchar(30),
@@ -197,17 +209,17 @@ declare @j varchar(max);
 select @j [json];
 ```
 
+## T FromSql<T>(string jsonPath, string sqlForJsonFile, string connectionString)
+This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
+
 ```C#
 [Test]
 public void TestFromSql1() {
     using (var context = new JsonResultContext()) {
-        var expectedJson = new List<Person>()
-                .FromJsonPath(@"PersonRepo\GetPersons\01.json\persons");
-        var actualJson = new List<Person>()
-                .FromSql(@"PersonRepo\GetPersons\01.sql", context);
-
+        var expectedJson = new List<Person>().FromJsonPath(@"01.json\persons");
+        var actualJson = new List<Person>().FromSql(@"01.sql",
+                "Server=(localdb)\\mssqllocaldb;Database=tempdb;Trusted_Connection=True;");
         Assert.True(expectedJson.IsEqual(actualJson));
     } 
 }
 ```
-
