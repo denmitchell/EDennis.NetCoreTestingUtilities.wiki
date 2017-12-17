@@ -1,4 +1,3 @@
-# Object Extension Methods
 The following extension methods for objects are provided:
 
 ## bool IsSame(T obj)
