@@ -112,4 +112,123 @@ public void TestFromJsonPath1() {
     Assert.True(p1.IsEqual(p2));
 }
 ```
+{
+  "minProjectManagementScore": 3,
+  "persons": [
+    {
+      "ID": 1,
+      "FirstName": "Bob",
+      "LastName": "Jones",
+      "DateOfBirth": "1980-01-23T00:00:00",
+      "Skills": [
+        {
+          "Category": "Application Development",
+          "Score": 3
+        },
+        {
+          "Category": "Project Management",
+          "Score": 3
+        }
+      ]
+    },
+    {
+      "ID": 2,
+      "FirstName": "Jill",
+      "LastName": "Jones",
+      "DateOfBirth": "1981-01-24T00:00:00",
+      "Skills": [
+        {
+          "Category": "Application Development",
+          "Score": 2
+        },
+        {
+          "Category": "Project Management",
+          "Score": 1
+        }
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "ID": 1,
+      "FirstName": "Bob",
+      "LastName": "Jones",
+      "DateOfBirth": "1980-01-23T00:00:00",
+      "Skills": [
+        {
+          "Category": "Application Development",
+          "Score": 3
+        },
+        {
+          "Category": "Project Management",
+          "Score": 3
+        }
+      ]
+    }
+  ]
+}
+```
+
+## T FromSql<T>(string jsonPath, string sqlForJsonFile, DbContext context)
+This method creates a new object of type **T** by deserializing a JSON object or array from a SQL Server FOR JSON query.  When called from an object constructor, this method provides a convenient way to load an object with properties.  Example:
+
+```JSON
+
+```
+
+```SQL
+-- PersonRepo\GetPersons\01.sql
+declare @Person table (
+	ID int,
+	FirstName varchar(30),
+	LastName varchar(30),
+	DateOfBirth datetime
+);
+declare @Skill table (
+	PersonID int,
+	Category varchar(30),
+	Score int
+);
+
+insert into @Person(ID,FirstName,LastName,DateOfBirth)
+	values
+		(1,'Bob','Jones','1980-01-23'),
+		(2,'Jill','Jones','1981-01-24');
+
+insert into @Skill(PersonID,Category,Score)
+	values
+		(1,'Application Development',3),
+		(1,'Project Management',3),
+		(2,'Application Development',2),
+		(2,'Project Management',1);
+
+declare @j varchar(max);
+	set @j =
+	(
+		select ID,FirstName,LastName,DateOfBirth,
+			(select  
+				Category,Score
+				from @Skill s
+				where s.PersonID = p.ID
+				for json path) Skills
+			from @Person p
+			for json path
+	);
+
+select @j [json];
+```
+
+```C#
+[Test]
+public void TestFromSql1() {
+    using (var context = new JsonResultContext()) {
+        var expectedJson = new List<Person>()
+                .FromJsonPath(@"PersonRepo\GetPersons\01.json\persons");
+        var actualJson = new List<Person>()
+                .FromSql(@"PersonRepo\GetPersons\01.sql", context);
+
+        Assert.True(expectedJson.IsEqual(actualJson));
+    } 
+}
+```
 
