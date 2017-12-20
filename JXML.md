@@ -68,7 +68,9 @@ Here is the full list of type codes:
 ## JXML Ignore Attribute
 When representing array items in JXML, each item should have the same "key" -- that is, the same element name.  For top-level arrays, the key is the generic jx-object element name or jx-value element name.  For other arrays, it is a normal element name (e.g., PhoneNumber).  When recovering JSON from JXML, you only want one represention of the key for the entire array.  To aid in translating JXML to JSON, all array items except for the first item include a special `jx-ignore` attribute, whose value is set to `ignore`. 
 
-## Example JXML Documents:
+## Example JXML Documents and Equivalent JSON Documents
+
+Below are some examples of JXML documents and their equivalent representations in JSON.  Please note that the placement of <?array-item ?> and <?array-end ?> processing instructions, which is _not_ perfectly nested and partly overlapping with other tags, is done on purpose to preserve these instructions during possible XSLT operations, such as removing individual array items, and to facilitate re-constitution of JSON from the JXML.
 
 ```XML
 <jx:root xmlns:jx="http://edennis.com/2013/jsonxml">
