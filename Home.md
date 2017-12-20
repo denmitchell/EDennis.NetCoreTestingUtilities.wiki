@@ -1,5 +1,5 @@
 # NetCoreTestingUtilities Wiki
-The NetCoreTestingUtilities package provides supplementary tools for .NET Core 2 unit testing.  The package is divided into three main classes:
+The NetCoreTestingUtilities package provides supplementary tools for .NET Core 2 unit testing.  The package is divided into four main classes:
 1. **ObjectExtensions Class** -- which provides methods for loading objects from JSON and SQL, generating JSON from objects, and performing deep comparisons of objects.
 2. **Json Class** -- which provides methods similar to ObjectExtensions, but which targets a JSON.NET JToken, rather than objects of specific classes.
 3. **Jxml Class**-- which provides methods for translating between JSON and JXML -- a flavor of XML that includes special processing instructions, as well as generic elements and attributes for ensuring the full recovery of a JSON document from XML.
