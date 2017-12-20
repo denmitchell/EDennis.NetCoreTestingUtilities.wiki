@@ -55,6 +55,7 @@ In a JXML document, the top levels are handled in a special way.  The root eleme
 ## JXML Type Attribute
 Often XML does not include the data types of element text nodes.  Without this data type information, one must resort to error-prone type inference methods.  That said, it is usually acceptable to include data type information in an XML document.  The perfect place to represent such metadata is in an attribute of an element.  For all elements representing primitive types, JXML includes a `jx-type` attribute.  Here is an example:
 * `<PersonID jx-type='integer'>123</PersonID>`
+
 Here is the full list of type codes:
 * `boolean` 
 * `bytes`
