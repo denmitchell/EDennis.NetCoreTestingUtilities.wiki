@@ -123,6 +123,48 @@ When representing array items in JXML, each item should have the same "key" -- t
   <?array-end -1466776808?>
 </jx:root>
 ```
+Equivalent JSON Document:
+
+```JSON
+{
+  "store": {
+    "book": [
+      {
+        "category": "reference",
+        "author": "Nigel Rees",
+        "title": "Sayings of the Century",
+        "price": 8.95
+      },
+      {
+        "category": "fiction",
+        "author": "Evelyn Waugh",
+        "title": "Sword of Honour",
+        "price": 12.99
+      },
+      {
+        "category": "fiction",
+        "author": "Herman Melville",
+        "title": "Moby Dick",
+        "isbn": "0-553-21311-3",
+        "price": 8.99
+      },
+      {
+        "category": "fiction",
+        "author": "J. R. R. Tolkien",
+        "title": "The Lord of the Rings",
+        "isbn": "0-395-19395-8",
+        "price": 22.99
+      }
+    ],
+    "bicycle": {
+      "color": "red",
+      "price": 19.95
+    }
+  }
+}
+```
+
+***
 
 ```XML
 <jx:root xmlns:jx="http://edennis.com/2013/jsonxml">
@@ -180,6 +222,46 @@ When representing array items in JXML, each item should have the same "key" -- t
 </jx:root>
 ```
 
+Equivalent JSON document:
+```JSON
+[
+  {
+    "ID": 1,
+    "FirstName": "Bob",
+    "LastName": "Jones",
+    "DateOfBirth": "MTk4MC0wMS0yM1QwMDowMDowMA==",
+    "Skills": [
+      {
+        "Category": "Application Development",
+        "Score": 3
+      },
+      {
+        "Category": "Project Management",
+        "Score": 3
+      }
+    ]
+  },
+  {
+    "ID": 2,
+    "FirstName": "Jill",
+    "LastName": "Jones",
+    "DateOfBirth": "MTk4MS0wMS0yNFQwMDowMDowMA==",
+    "Skills": [
+      {
+        "Category": "Application Development",
+        "Score": 2
+      },
+      {
+        "Category": "Project Management",
+        "Score": 1
+      }
+    ]
+  }
+]
+```
+
+***
+
 ```XML
 <jx:root xmlns:jx="http://edennis.com/2013/jsonxml">
   <jx:value jx:type="string">
@@ -213,4 +295,29 @@ When representing array items in JXML, each item should have the same "key" -- t
   <?array-end 2109299352?>
   <?array-end 917488290?>
 </jx:root>
+```
+
+Equivalent JSON document:
+```JSON
+[
+  [
+    [
+      "black",
+      "white"
+    ]
+  ],
+  [
+    [
+      "red",
+      "blue",
+      "green"
+    ],
+    [
+      "cyan",
+      "magenta",
+      "yellow",
+      "black"
+    ]
+  ]
+]
 ```
