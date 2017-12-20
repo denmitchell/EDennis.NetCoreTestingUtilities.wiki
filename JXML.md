@@ -128,42 +128,40 @@ Below are some examples of JXML documents and their equivalent representations i
 Equivalent JSON Document:
 
 ```JSON
-{
-  "store": {
-    "book": [
+[
+  {
+    "ID": 1,
+    "FirstName": "Bob",
+    "LastName": "Jones",
+    "DateOfBirth": "1980-01-23T00:00:00",
+    "Skills": [
       {
-        "category": "reference",
-        "author": "Nigel Rees",
-        "title": "Sayings of the Century",
-        "price": 8.95
+        "Category": "Application Development",
+        "Score": 3
       },
       {
-        "category": "fiction",
-        "author": "Evelyn Waugh",
-        "title": "Sword of Honour",
-        "price": 12.99
-      },
-      {
-        "category": "fiction",
-        "author": "Herman Melville",
-        "title": "Moby Dick",
-        "isbn": "0-553-21311-3",
-        "price": 8.99
-      },
-      {
-        "category": "fiction",
-        "author": "J. R. R. Tolkien",
-        "title": "The Lord of the Rings",
-        "isbn": "0-395-19395-8",
-        "price": 22.99
+        "Category": "Project Management",
+        "Score": 3
       }
-    ],
-    "bicycle": {
-      "color": "red",
-      "price": 19.95
-    }
+    ]
+  },
+  {
+    "ID": 2,
+    "FirstName": "Jill",
+    "LastName": "Jones",
+    "DateOfBirth": "1981-01-24T00:00:00",
+    "Skills": [
+      {
+        "Category": "Application Development",
+        "Score": 2
+      },
+      {
+        "Category": "Project Management",
+        "Score": 1
+      }
+    ]
   }
-}
+]
 ```
 
 ***
@@ -226,40 +224,42 @@ Equivalent JSON Document:
 
 Equivalent JSON document:
 ```JSON
-[
-  {
-    "ID": 1,
-    "FirstName": "Bob",
-    "LastName": "Jones",
-    "DateOfBirth": "MTk4MC0wMS0yM1QwMDowMDowMA==",
-    "Skills": [
+{
+  "store": {
+    "book": [
       {
-        "Category": "Application Development",
-        "Score": 3
+        "category": "reference",
+        "author": "Nigel Rees",
+        "title": "Sayings of the Century",
+        "price": 8.95
       },
       {
-        "Category": "Project Management",
-        "Score": 3
-      }
-    ]
-  },
-  {
-    "ID": 2,
-    "FirstName": "Jill",
-    "LastName": "Jones",
-    "DateOfBirth": "MTk4MS0wMS0yNFQwMDowMDowMA==",
-    "Skills": [
-      {
-        "Category": "Application Development",
-        "Score": 2
+        "category": "fiction",
+        "author": "Evelyn Waugh",
+        "title": "Sword of Honour",
+        "price": 12.99
       },
       {
-        "Category": "Project Management",
-        "Score": 1
+        "category": "fiction",
+        "author": "Herman Melville",
+        "title": "Moby Dick",
+        "isbn": "0-553-21311-3",
+        "price": 8.99
+      },
+      {
+        "category": "fiction",
+        "author": "J. R. R. Tolkien",
+        "title": "The Lord of the Rings",
+        "isbn": "0-395-19395-8",
+        "price": 22.99
       }
-    ]
+    ],
+    "bicycle": {
+      "color": "red",
+      "price": 19.95
+    }
   }
-]
+}
 ```
 
 ***
