@@ -1,5 +1,19 @@
 The Json class provides a simple wrapper around a Json.NET JToken and a fluent API for working with JSON and objects.
 
+# Setup
+The package can be added to your .NET Core 2 project by adding the following element to the .csproj file of a unit test class:
+```XML
+  <ItemGroup>
+    <PackageReference Include="EDennis.NetCoreTestingUtilities" Version="2.1.0.0" />
+    ...
+  </ItemGroup>
+```
+Afterward, the package can be imported into a test class as such:
+```C#
+using EDennis.NetCoreTestingUtilities.Json;
+```
+
+# Json Methods
 ## public Json FromObject(Object obj)
 This method builds a Json object from another object.  This method contributes to the Fluent API of the Json class. Example:
 
