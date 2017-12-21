@@ -3,10 +3,24 @@ NetCoreTestingUtilities provides two classes for translating between JSON and a 
 # Jxml Class
 This class provides a method for translating JSON to JXML - a special form of XML that includes processing instructions and namespace-specific elements and attributes for fully recovering JSON from XML.
 
-## public static XmlDocument ToJxml(JToken jtoken)
+## Setup
+The package can be added to your .NET Core 2 project by adding the following element to the .csproj file of a unit test class:
+```XML
+  <ItemGroup>
+    <PackageReference Include="EDennis.NetCoreTestingUtilities" Version="2.1.0.0" />
+    ...
+  </ItemGroup>
+```
+Afterward, the package can be imported into a test class as such:
+```C#
+using EDennis.NetCoreTestingUtilities.Json;
+```
+
+## Jxml Methods
+### public static XmlDocument ToJxml(JToken jtoken)
 This method produces a Jxml document (which uses System.Xml.XmlDocument) from a Json.NET JToken object.  
 
-## public static JToken ToJson(XmlDocument doc)
+### public static JToken ToJson(XmlDocument doc)
 This method produces a Json.NET JToken object from a Jxml document (which uses System.Xml.XmlDocument).
 
 Here is an example unit test for the above methods (where each parameter is part of a file name):
@@ -35,7 +49,6 @@ public void TestJxml(string file) {
     Assert.Equal(json, json2);
 }
 ```
-
 
 # About JXML
 
