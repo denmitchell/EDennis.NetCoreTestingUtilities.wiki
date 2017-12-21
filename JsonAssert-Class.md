@@ -1,11 +1,24 @@
 # Overview
-
 A JsonAssert Class is provided with an static, overloaded ExecuteTest method that reads in a test case from a JSON file in a specific test folder/subfolder and executes the test case.  *This method makes numerous assumptions about the format of the JSON file and its location.*  When these assumptions are met, the C# code needed to invoke the method from a test class is minimal.  Here are the assumptions:
 * The method under test is an instance method, not a static method.
 * The JSON file consists of a single JSON object whose property names (except for one) exactly match the parameter names for the method under test.
 * The expected return value for the test case is represented by a "returns" property in the JSON file.
 * All data within the JSON file reflect properly serialized values, which are parseable by Json.NET.
 
+# Setup
+The package can be added to your .NET Core 2 project by adding the following element to the .csproj file of a unit test class:
+```XML
+  <ItemGroup>
+    <PackageReference Include="EDennis.NetCoreTestingUtilities" Version="2.1.0.0" />
+    ...
+  </ItemGroup>
+```
+Afterward, the package can be imported into a test class as such:
+```C#
+using EDennis.NetCoreTestingUtilities.Json;
+```
+
+# JsonAssert Methods
 ## static void ExecuteTest<T>(T obj, string testCase)
 
 This method accepts an instantiated object (obj) and a file name excluding folder and extension(testCase) as parameters.  It throws a JsonAssertException if the test case fails.    This method makes some additional assumptions:
