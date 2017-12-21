@@ -243,14 +243,20 @@ public void FromSql2() {
 This method removes one or more nodes from a Json.NET JToken at the specified JSON Path.  Note that in addition to valid JSON Path expressions, this method will accept a simple property name and remove all instances of the property anywhere in the document tree.  This method contributes to the Fluent API of the Json class.  Example:
 
 ```C#
-[Fact]
-public void FromSql2() {
+[Theory]
+[InlineData("categoryFilter", "bookstore", "category")]
+[InlineData("bookPriceOver10Filter", "bookstore", "$.store.book[?(@.price > 10)]")]
+[InlineData("noBob", "persons", "$..[?(@.FirstName==\"Bob\")]")]
+[InlineData("isbnAndBicycleFilter", "bookstore", "isbn", "bicycle")]
+public void Filter(string expectedFile, string inputFile, params string[] filters) {
     using (var context = new JsonResultContext()) {
-        var expectedJson = new Json().FromPath(@"01.json");
-        var actualJson = new Json().FromSql(@"01.sql", 
-	        "Server=(localdb)\\mssqllocaldb;Database=tempdb;Trusted_Connection=True;");
+        var expectedJson = new Json().FromPath($"{expectedFile}.json");
+        var actualJson = new Json().FromPath($"{inputFile}.json");
 
-        Assert.Equal(expectedJson, actualJson);
+        foreach(string filter in filters)
+            actualJson = actualJson.Filter(filter);
+   
+        Assert.Equal(expectedJson.ToString(), actualJson.ToString());
     }
 }
 ```
