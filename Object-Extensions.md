@@ -1,5 +1,19 @@
-The following extension methods for objects are provided:
+The ObjectExtensions class provides various useful extension methods for unit testing.  For example, an isEqual method is provided to perform a deep comparison of property values of two objects of any complexity.  _Note that these extension methods should be confined to unit testing projects to prevent unnecessary bloat in production code._  Also, these extension methods are purposely placed in their own ..Extensions namespace to prevent possible conflicts with other classes in this package.
 
+# Setup
+The package can be added to your .NET Core 2 project by adding the following element to the .csproj file of a unit test class:
+```XML
+  <ItemGroup>
+    <PackageReference Include="EDennis.NetCoreTestingUtilities" Version="2.1.0.0" />
+    ...
+  </ItemGroup>
+```
+Afterward, the package can be imported into a test class as such:
+```C#
+using EDennis.NetCoreTestingUtilities.Extensions;
+```
+
+# ObjectExensions Methods
 ## bool IsSame(T obj)
 This method returns true if the provided object variable and the current object variable (*this*) refer to the same object in memory.  The method compares hashes and property values. Example:
 ```C#
