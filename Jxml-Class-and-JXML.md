@@ -78,8 +78,8 @@ Here is the full list of type codes:
 * `string`
 * `null`
 
-## JXML Ignore Attribute
-When representing array items in JXML, each item should have the same "key" -- that is, the same element name.  For top-level arrays, the key is the generic jx-object element name or jx-value element name.  For other arrays, it is a normal element name (e.g., PhoneNumber).  When recovering JSON from JXML, you only want one represention of the key for the entire array.  To aid in translating JXML to JSON, all array items except for the first item include a special `jx-ignore` attribute, whose value is set to `ignore`. 
+## JXML Sub-Sib Attribute
+When representing array items in JXML, each item should have the same "key" -- that is, the same element name.  For top-level arrays, the key is the generic jx-object element name or jx-value element name.  For other arrays, it is a normal element name (e.g., PhoneNumber).  When recovering JSON from JXML, you only want one represention of the key for the entire array.  To aid in translating JXML to JSON, all array items except for the first item include a special `jx-sub-sib` (_sub_sequent-_sib_ling) attribute, whose value is set to `true`. 
 
 ## Example JXML Documents and Equivalent JSON Documents
 
@@ -101,7 +101,7 @@ Below are some examples of JXML documents and their equivalent representations i
       <Score jx:type="integer">3</Score>
       <?object-end ?>
     </Skills>
-    <Skills jx:ignore="ignore">
+    <Skills jx:sub-sib="true">
       <?array-item 1780166160?>
       <?object-start ?>
       <Category jx:type="string">Project Management</Category>
@@ -111,7 +111,7 @@ Below are some examples of JXML documents and their equivalent representations i
     <?array-end 1780166160?>
     <?object-end ?>
   </jx:object>
-  <jx:object jx:ignore="ignore">
+  <jx:object jx:sub-sib="true">
     <?array-item -1466776808?>
     <?object-start ?>
     <ID jx:type="integer">2</ID>
@@ -125,7 +125,7 @@ Below are some examples of JXML documents and their equivalent representations i
       <Score jx:type="integer">2</Score>
       <?object-end ?>
     </Skills>
-    <Skills jx:ignore="ignore">
+    <Skills jx:sub-sib="true">
       <?array-item -564334010?>
       <?object-start ?>
       <Category jx:type="string">Project Management</Category>
@@ -193,7 +193,7 @@ Equivalent JSON Document:
       <price jx:type="decimal">8.95</price>
       <?object-end ?>
     </book>
-    <book jx:ignore="ignore">
+    <book jx:sub-sib="true">
       <?array-item 2042923742?>
       <?object-start ?>
       <category jx:type="string">fiction</category>
@@ -202,7 +202,7 @@ Equivalent JSON Document:
       <price jx:type="decimal">12.99</price>
       <?object-end ?>
     </book>
-    <book jx:ignore="ignore">
+    <book jx:sub-sib="true">
       <?array-item 2042923742?>
       <?object-start ?>
       <category jx:type="string">fiction</category>
@@ -212,7 +212,7 @@ Equivalent JSON Document:
       <price jx:type="decimal">8.99</price>
       <?object-end ?>
     </book>
-    <book jx:ignore="ignore">
+    <book jx:sub-sib="true">
       <?array-item 2042923742?>
       <?object-start ?>
       <category jx:type="string">fiction</category>
@@ -283,7 +283,7 @@ Equivalent JSON document:
     <?array-item 917488290?>
     <?array-item 527658781?>
     <?array-item 1444778183?>black</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item 1444778183?>white</jx:value>
   <?array-end 1444778183?>
   <?array-end 527658781?>
@@ -291,20 +291,20 @@ Equivalent JSON document:
     <?array-item 917488290?>
     <?array-item 2109299352?>
     <?array-item 1478420174?>red</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item 1478420174?>blue</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item 1478420174?>green</jx:value>
   <?array-end 1478420174?>
   <jx:value jx:type="string">
     <?array-item 917488290?>
     <?array-item 2109299352?>
     <?array-item -1479112014?>cyan</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item -1479112014?>magenta</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item -1479112014?>yellow</jx:value>
-  <jx:value jx:type="string" jx:ignore="ignore">
+  <jx:value jx:type="string" jx:sub-sib="true">
     <?array-item -1479112014?>black</jx:value>
   <?array-end -1479112014?>
   <?array-end 2109299352?>
