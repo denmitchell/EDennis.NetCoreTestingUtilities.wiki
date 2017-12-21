@@ -79,7 +79,7 @@ Here is the full list of type codes:
 * `null`
 
 ## JXML Sub-Sib Attribute
-When representing array items in JXML, each item should have the same "key" -- that is, the same element name.  For top-level arrays, the key is the generic jx-object element name or jx-value element name.  For other arrays, it is a normal element name (e.g., PhoneNumber).  When recovering JSON from JXML, you only want one represention of the key for the entire array.  To aid in translating JXML to JSON, all array items except for the first item include a special `jx-sub-sib` (_sub_sequent-_sib_ling) attribute, whose value is set to `true`. 
+When representing array items in JXML, each item should have the same "key" -- that is, the same element name.  For top-level arrays, the key is the generic jx-object element name or jx-value element name.  For other arrays, it is a normal element name (e.g., PhoneNumber).  When recovering JSON from JXML, you only want one represention of the key for the entire array.  To aid in translating JXML to JSON, all array items except for the first item include a special `jx-sub-sib` (**sub**sequent-**sib**ling) attribute, whose value is set to `true`. 
 
 ## Example JXML Documents and Equivalent JSON Documents
 
