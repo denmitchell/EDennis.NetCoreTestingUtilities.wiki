@@ -1,0 +1,3 @@
+This class can be used for integration testing of solutions that have both an internal API and an external API.  Analogous to Microsoft's WebApplicationFactory class, this class wraps two TestServer instances.  The external TestServer is configured to add the internal TestServer's HttpClient as a singleton.  This allows the external TestServer to use the internal TestServer's HttpClient in its calls to the Internal API.  For a simple example of its use, see [SampleApi](https://github.com/denmitchell/SampleApi).
+
+Note: this class is abstract.  There are two abstract properties that represent IConfigurationBuilder objects for the internal TestServer and external TestServer.  This allows additional configuration of test servers.
