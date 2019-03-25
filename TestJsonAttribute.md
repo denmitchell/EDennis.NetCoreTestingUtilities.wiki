@@ -8,11 +8,22 @@ Another option is to put test parameters and expected results in a database in a
 
 # TestJsonAttribute Class
 
-The TestJsonAttribute class provides developers with the ability to obtain test input parameters and expected results from a databases.  The class works with XUnit and SQL Server.
+The TestJsonAttribute class provides developers with the ability to obtain test input parameters and expected results from a database.  The class works with XUnit and SQL Server.
+
+The TestJsonAttribute class and its supporting classes do several things behind the scenes, including:
+
+* Retrieving and caching one or more set of test records from a TestJson table
+* Building a parameterized query from the TestJsonAttribute parameters supplied to a test method 
+* Retrieving all records (input parameters and expected result) for a particular test case
+* Supplying typed input parameters and expected results as structured data back to test methods
+* Deserializing data from test records into typed objects, arrays, or primitive values
+* Throwing informative exceptions when one or more test records are missing from the database
+
+## Constructor
 
 The TestJsonAttribute class extends Xunit's DataAttribute class, which provides developers with a way of supplying parameterized test cases to test methods.  The constructor for the TestJsonAttribute class takes a large number of parameters:
 
-## Constructor Parameters
+### Constructor Parameters
 
 | Name | Description|
 | --- | --- |
@@ -41,6 +52,8 @@ internal class TestJsonA : TestJsonAttribute {
 }
 ```
 
+## Xunit Test Method Setup 
 
+(to be continued)
 
 (to be continued)
