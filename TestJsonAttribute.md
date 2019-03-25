@@ -1,0 +1,46 @@
+Especially when the developer needs to create a large number of test cases, the organization/management of these test cases can be daunting.  And while it is possible to hard-code test input parameters and expected values, this practice often leads to substantial lines of code in unit/integration tests.
+
+To keep unit/integration tests as streamlined as possible, the developer should externalize the test input parameters and expected values.  One option is to place test parameters and expected results in individual or structured files in the test project.  Such an approach provides a significant improvement in test case organization; however, creating and editing the files can be a daunting task, especially if multiple test cases are included in a single file.  
+
+Another option is to put test parameters and expected results in a database in a format that is easily queried.  This is the approach taken by the current library.  The EDennis.NetCoreTestingUtilities library only addresses _retrieval_ of test records during unit/integration testing.  For creation of test records, one additional library is needed:
+
+* EDennis.MigrationsExtensions -- which creates a TestJson table and stored procedures for inserting and viewing test records
+
+# TestJsonAttribute Class
+
+The TestJsonAttribute class provides developers with the ability to obtain test input parameters and expected results from a databases.  The class works with XUnit and SQL Server.
+
+The TestJsonAttribute class extends Xunit's DataAttribute class, which provides developers with a way of supplying parameterized test cases to test methods.  The constructor for the TestJsonAttribute class takes a large number of parameters:
+
+## Constructor Parameters
+
+| Name | Description|
+| --- | --- |
+| `string databaseName` | The name of the database (often the same as the application's database) |
+| `string projectName` | The name of the project under test |
+| `string className` | The name of the class under test |
+| `string methodName` | The name of the method under test |
+| `string testScenario` | A top-level category or significant variation of the test |
+| `string testCase` | A label for the repetition of a test with different input parameters |
+| `string serverName` | the name of the database server (default: (LocalDb)\MSSQLLocalDb) |
+| `string testJsonSchema` | the name of test schema (default: _) |
+| `string testJsonTable` | the name of test table (default: TestJson) |
+
+## Extending TestJsonAttribute
+
+Because of the large number of constructor parameters, it is often helpful to extend TestJsonAttribute by hard-coding most of the constructor parameters.  As a target, the develop should try to hard-code all but the methodName, testScenario, and testCase.
+
+### Example
+
+```C#
+internal class TestJsonA : TestJsonAttribute {
+    public TestJsonA(string methodName, string testScenario, string testCase) 
+        : base("ColorDb", "EDennis.Samples.ColorDb", "ColorRepo", 
+              methodName, testScenario, testCase, \* defaults for other params *\) {
+    }
+}
+```
+
+
+
+(to be continued)
