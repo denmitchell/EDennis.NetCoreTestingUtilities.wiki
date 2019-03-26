@@ -96,7 +96,7 @@ public void MethodA(string t, JsonTestCase jsonTestCase) {
 
     var input = jsonTestCase.GetObject<int>("Input"); //retrieve an input parameter
     var expected = jsonTestCase.GetObject<List<Person>>("Expected"); //retrieve expected result
-    var actual = Repo.GetById(input);
+    var actual = Repo.GetById(input); //using EDennis.AspNetCore.Base
 
     Assert.True(actual.IsEqualOrWrite(expected, PROPS_TO_IGNORE, Output)); //using EDennis.NetCoreTestingUtilities
 }
@@ -111,4 +111,4 @@ The success of the TestJson approach relies upon the creation of JSON objects or
 * Generate JSON from test data using a tool.  For example, if the developer has a set of base test data stored in a SQL Server database, the developer could use the built-in *FOR JSON* clause to generate JSON. 
      * [EDennis.MigrationsExtensions](https://github.com/denmitchell/EDennis.MigrationsExtensions) provides some stored procedures that make inserting JSON data (and even primitive values) into a TestJson table easier.
      * There are many examples of this FOR-JSON approach in the sample projects in [EDennis.AspNetCore.Base](https://github.com/denmitchell/EDennis.AspNetCore.Base).
-     * NOTE: Both in this solution and in EDennis.AspNetCore.Base, there is an included PowerShell (ExecuteTestSql.ps1) script that allows developers to execute all .sql files in all test projects in a solution.  This script is especially helpful when the test cases are stored in LocalDb and a developer other than the author of the .sql files wishes to run unit/integration tests that use test data from the database.
+     * NOTE: Both in this solution and in EDennis.AspNetCore.Base, there is an included PowerShell script (ExecuteTestSql.ps1) that allows developers to execute all .sql files in all test projects in a solution.  This script is especially helpful when the test cases are stored in LocalDb and a developer other than the author of the .sql files wishes to run unit/integration tests that use test data from the database.
