@@ -37,22 +37,30 @@ The TestJsonAttribute class extends Xunit's DataAttribute class, which provides 
 | `string testJsonSchema` | the name of test schema (default: _) |
 | `string testJsonTable` | the name of test table (default: TestJson) |
 
-## Extending TestJsonAttribute
+## Extending TestJsonAttribute To Reduce Constructor Arity
 
-Because of the large number of constructor parameters, it is often helpful to extend TestJsonAttribute by hard-coding most of the constructor parameters.  As a target, the develop should try to hard-code all but the methodName, testScenario, and testCase.
+TestJsonAttribute requires a large number of constructor arguments, most of which will have the same value for test methods in the same test class.  For this reason, it is often helpful to create one or more subclasses of TestJsonAttribute where most of the constructor arguments are hard-coded.  In essence, this is [partial application](https://en.wikipedia.org/wiki/Partial_application) applied to a constructor.  
+
+As a strategy, the developer could embed within a test class an internal subclass of TestJsonAttribute where all but the methodName, testScenario, and testCase arguments are hard-coded.
 
 ### Example
 
 ```C#
-internal class TestJsonA : TestJsonAttribute {
-    public TestJsonA(string methodName, string testScenario, string testCase) 
-        : base("ColorDb", "EDennis.Samples.ColorDb", "ColorRepo", 
-              methodName, testScenario, testCase, \* defaults for other params *\) {
+public class SomeTestClass {
+//...
+    internal class TestJsonA : TestJsonAttribute {
+        public TestJsonA(string methodName, string testScenario, string testCase) 
+            : base("ColorDb", "EDennis.Samples.ColorDb", "ColorRepo", 
+                  methodName, testScenario, testCase, \* defaults for other params *\) {
+        }
     }
+   //... test methods to follow
 }
 ```
 
 ## Xunit Test Method Setup 
+
+Each Xunit test method will have a '[Theory]` attribute and one or more attributes with `[TestJson]` or whatever subclass has extended TestJsonAttribute (e.g., `[TestJsonA]`).  
 
 (to be continued)
 
