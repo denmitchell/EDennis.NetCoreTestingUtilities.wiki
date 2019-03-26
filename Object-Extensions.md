@@ -136,9 +136,9 @@ This method creates a new object of type **T** by deserializing a JSON object or
 [Test]
 public void TestFromSql1() {
     using (var context = new JsonResultContext()) {
-        var expectedJson = new List<Person>().FromJsonPath(@"01.json\persons");
-        var actualJson = new List<Person>().FromSql(@"01.sql", context);
-        Assert.True(expectedJson.IsEqual(actualJson));
+        var expected = new List<Person>().FromJsonPath(@"01.json\persons");
+        var actual = new List<Person>().FromSql(@"01.sql", context);
+        Assert.True(actual.IsEqual(expected));
     } 
 }
 ```
@@ -232,10 +232,10 @@ This method creates a new object of type **T** by deserializing a JSON object or
 [Test]
 public void TestFromSql1() {
     using (var context = new JsonResultContext()) {
-        var expectedJson = new List<Person>().FromJsonPath(@"01.json\persons");
-        var actualJson = new List<Person>().FromSql(@"01.sql",
+        var expected = new List<Person>().FromJsonPath(@"01.json\persons");
+        var actual = new List<Person>().FromSql(@"01.sql",
                 "Server=(localdb)\\mssqllocaldb;Database=tempdb;Trusted_Connection=True;");
-        Assert.True(expectedJson.IsEqual(actualJson));
+        Assert.True(actual.IsEqual(actual));
     } 
 }
 ```
