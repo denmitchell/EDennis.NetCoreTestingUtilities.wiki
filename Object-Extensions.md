@@ -268,7 +268,7 @@ One of the most powerful features of .Net MVC is the ability to test controller 
 
 The extension methods provided by the current library make the testing process a little easier by providing extension methods that extract the object value and status code of the ActionResult or IActionResult.  There isn't any magical code here, but the extension methods can reduce the testing code a little.
  
-The ActionResultExtensions class and the IActtionResultExtensions class provide extension methods that perform the same functionality:
+The ActionResultExtensions class and the IActionResultExtensions class provide extension methods that perform the same functionality:
 
 1. *GetObject Method* -- returns the object contained in the response body
 2. *GetStatusCode Method* -- returns the status code from an action result or 0 if there is no status code
